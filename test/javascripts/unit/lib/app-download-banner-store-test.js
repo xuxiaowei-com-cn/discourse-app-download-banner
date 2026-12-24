@@ -11,6 +11,10 @@ const SETTINGS = {
     "https://appgallery.huawei.com/app/detail?id=io.xuxiaowei.www",
   app_download_banner_huawei_android_url:
     "https://appgallery.huawei.com/app/C119327635",
+  app_download_banner_xiaomi_url: "https://example.com/xiaomi",
+  app_download_banner_vivo_url: "https://example.com/vivo",
+  app_download_banner_oppo_url: "https://example.com/oppo",
+  app_download_banner_samsung_url: "https://example.com/samsung",
   app_download_banner_google_play_url:
     "https://play.google.com/store/apps/details?id=io.xuxiaowei.android",
   app_download_banner_fallback_url:
@@ -26,6 +30,14 @@ const HARMONYOS_UA =
   "Mozilla/5.0 (Phone; OpenHarmony 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 ArkWeb/4.1.6.1 Mobile HuaweiBrowser/5.0";
 const HUAWEI_ANDROID_UA =
   "Mozilla/5.0 (Linux; Android 12; HUAWEI P50) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36";
+const XIAOMI_UA =
+  "Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.0.0 Mobile Safari/537.36 XiaoMi/MiuiBrowser/18.0.1";
+const VIVO_UA =
+  "Mozilla/5.0 (Linux; Android 14; V2241A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 VivoBrowser/17.5.0.0";
+const OPPO_UA =
+  "Mozilla/5.0 (Linux; Android 14; PHB110) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 HeyTapBrowser/40.8.3.1";
+const SAMSUNG_UA =
+  "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36";
 const ANDROID_UA =
   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36";
 const MACOS_UA =
@@ -52,6 +64,10 @@ module("Unit | Lib | app-download-banner-store", function () {
     );
     assert.strictEqual(pick(HARMONYOS_UA).storeKey, "harmonyos");
     assert.strictEqual(pick(HUAWEI_ANDROID_UA).storeKey, "huawei_android");
+    assert.strictEqual(pick(XIAOMI_UA).storeKey, "xiaomi");
+    assert.strictEqual(pick(VIVO_UA).storeKey, "vivo");
+    assert.strictEqual(pick(OPPO_UA).storeKey, "oppo");
+    assert.strictEqual(pick(SAMSUNG_UA).storeKey, "samsung");
     assert.strictEqual(pick(ANDROID_UA).storeKey, "google_play");
     assert.strictEqual(pick(MACOS_UA).storeKey, "ios");
     assert.strictEqual(
@@ -98,6 +114,14 @@ module("Unit | Lib | app-download-banner-store", function () {
   test("falls back when the matched platform URL is empty", function (assert) {
     const store = pick(IPHONE_UA, {
       settings: { app_download_banner_ios_url: " " },
+    });
+
+    assert.strictEqual(store.storeKey, "fallback");
+  });
+
+  test("falls back when a brand store URL is empty", function (assert) {
+    const store = pick(XIAOMI_UA, {
+      settings: { app_download_banner_xiaomi_url: "" },
     });
 
     assert.strictEqual(store.storeKey, "fallback");

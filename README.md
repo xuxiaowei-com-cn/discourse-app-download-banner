@@ -6,7 +6,7 @@ Discourse 顶部应用下载横幅插件。按访问设备的平台展示对应�
 ## 功能
 
 - 在论坛顶部（`above-site-header`）显示横幅，包含标题、说明、商店按钮、其他下载方式与关闭按钮。
-- 支持 iOS / iPadOS、HarmonyOS、华为安卓、其他 Android 与兜底下载地址。
+- 支持 iOS / iPadOS、HarmonyOS、华为安卓、小米安卓、VIVO 安卓、OPPO 安卓、三星安卓、其他 Android 与兜底下载地址。
 - 默认让 Mac OS X 桌面设备也使用 iOS 的 App Store 地址，可用 `app_download_banner_macos_uses_ios` 关闭。
 - 后台可以维护“额外商店”规则：按列表顺序匹配 UA 正则，先匹配到的优先于内置平台判断。
 - 关闭后按 `app_download_banner_dismiss_days` 的天数不再显示（默认 7 天，浏览器 `localStorage`），到期自动恢复；
@@ -24,11 +24,16 @@ Discourse 顶部应用下载横幅插件。按访问设备的平台展示对应�
    Mac OS X 桌面设备（UA 含 `Macintosh`）在 `app_download_banner_macos_uses_ios` 开启时也走这个 iOS 地址。
 3. HarmonyOS / OpenHarmony / ArkWeb：UA 含 `HarmonyOS` / `OpenHarmony` / `ArkWeb` → `app_download_banner_harmonyos_url`。
 4. 华为安卓：UA 同时含 `Android` 与 `HUAWEI` / `HuaweiBrowser` / `HMSCore` → `app_download_banner_huawei_android_url`。
-5. 其他 Android → `app_download_banner_google_play_url`。
-6. 以上都未匹配，或命中的地址留空 → `app_download_banner_fallback_url`。
+5. 小米安卓：UA 同时含 `Android` 与 `Xiaomi` / `Redmi` / `POCO` / `MiuiBrowser` / `MIUI` / `HyperOS` → `app_download_banner_xiaomi_url`。
+6. VIVO 安卓：UA 同时含 `Android` 与 `vivo` / `iQOO` / `VivoBrowser` → `app_download_banner_vivo_url`。
+7. OPPO 安卓：UA 同时含 `Android` 与 `OPPO` / `OnePlus` / `realme` / `HeyTap` / `ColorOS` → `app_download_banner_oppo_url`。
+8. 三星安卓：UA 同时含 `Android` 与 `Samsung` / `SM-` / `SamsungBrowser` → `app_download_banner_samsung_url`。
+9. 其他 Android → `app_download_banner_google_play_url`。
+10. 以上都未匹配，或命中的地址留空 → `app_download_banner_fallback_url`。
 
 浏览器 UA 只能近似识别：有些 HarmonyOS 设备的 UA 仍带 Android 标记，部分华为安卓机型也可能落到
-Google Play 或兜底地址。因此“其他下载方式”链接始终指向兜底地址，方便用户自行选择。
+Google Play 或兜底地址；小米 / VIVO / OPPO / 三星的部分浏览器 UA 只带机型代号，不一定命中品牌关键字。
+因此“其他下载方式”链接始终指向兜底地址，方便用户自行选择。
 
 ## 后台设置
 
@@ -45,6 +50,10 @@ Google Play 或兜底地址。因此“其他下载方式”链接始终指向�
 | `app_download_banner_ios_url` | App Store 链接 | iOS / iPadOS 的下载地址 |
 | `app_download_banner_harmonyos_url` | 鸿蒙应用市场链接 | HarmonyOS / OpenHarmony / ArkWeb 的下载地址 |
 | `app_download_banner_huawei_android_url` | 华为安卓应用市场链接 | 华为安卓设备的下载地址 |
+| `app_download_banner_xiaomi_url` | 留空 | 小米安卓设备的下载地址；留空时回退到兜底地址 |
+| `app_download_banner_vivo_url` | 留空 | VIVO 安卓设备的下载地址；留空时回退到兜底地址 |
+| `app_download_banner_oppo_url` | 留空 | OPPO 安卓设备的下载地址；留空时回退到兜底地址 |
+| `app_download_banner_samsung_url` | 留空 | 三星安卓设备的下载地址；留空时回退到兜底地址 |
 | `app_download_banner_google_play_url` | Google Play 链接 | 其他 Android 设备的下载地址 |
 | `app_download_banner_fallback_url` | GitCode Releases | 兜底下载地址，同时是「其他下载方式」入口 |
 | `app_download_banner_mobile_only` | 关闭 | 开启后只在手机 / 平板显示 |
@@ -55,13 +64,17 @@ Google Play 或兜底地址。因此“其他下载方式”链接始终指向�
 | `app_download_banner_dismiss_days` | `7` | 关闭后多少天内不再显示，范围 1–365 |
 | `app_download_banner_extra_stores` | 空 | 额外商店规则，见下一节 |
 
-默认的四个商店地址是论坛坞当前上架地址：
+默认已上架的商店地址：
 
 - iOS：<https://apps.apple.com/cn/app/id6824755407>
 - 华为鸿蒙：<https://appgallery.huawei.com/app/detail?id=io.xuxiaowei.www>
 - 华为安卓：<https://appgallery.huawei.com/app/C119327635>
 - Google Play：<https://play.google.com/store/apps/details?id=io.xuxiaowei.android>
 - 兜底：<https://gitcode.com/xuxiaowei-io/discourse-app-release/releases>
+
+小米、VIVO、OPPO、三星的商店地址尚未上架，四个 `*_url` 设置默认留空；对应的品牌 UA 命中后会走兜底地址。
+上架后分别把 `app_download_banner_xiaomi_url`、`app_download_banner_vivo_url`、
+`app_download_banner_oppo_url`、`app_download_banner_samsung_url` 填成商店详情页地址即可，不需要改代码。
 
 ## 后续增加其他手机应用商店
 

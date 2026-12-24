@@ -38,6 +38,22 @@ plugins:
     default: "https://appgallery.huawei.com/app/C119327635"
     client: true
 
+  app_download_banner_xiaomi_url:
+    default: ""
+    client: true
+
+  app_download_banner_vivo_url:
+    default: ""
+    client: true
+
+  app_download_banner_oppo_url:
+    default: ""
+    client: true
+
+  app_download_banner_samsung_url:
+    default: ""
+    client: true
+
   app_download_banner_google_play_url:
     default: "https://play.google.com/store/apps/details?id=io.xuxiaowei.android"
     client: true

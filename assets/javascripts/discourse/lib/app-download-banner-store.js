@@ -2,6 +2,10 @@ const IOS_PATTERN = /iPad|iPhone|iPod/i;
 const MACOS_PATTERN = /Macintosh/i;
 const HARMONYOS_PATTERN = /HarmonyOS|OpenHarmony|ArkWeb/i;
 const HUAWEI_PATTERN = /HUAWEI|HuaweiBrowser|HMSCore/i;
+const XIAOMI_PATTERN = /Xiaomi|Redmi|POCO|MiuiBrowser|MIUI|HyperOS/i;
+const VIVO_PATTERN = /vivo|iQOO|VivoBrowser/i;
+const OPPO_PATTERN = /OPPO|OnePlus|realme|HeyTap|ColorOS/i;
+const SAMSUNG_PATTERN = /Samsung|SM-|SamsungBrowser/i;
 const ANDROID_PATTERN = /Android/i;
 const MOBILE_PATTERN = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony|ArkWeb/i;
 
@@ -43,6 +47,10 @@ export function isMacOSDevice(userAgent) {
 
 export function isHuaweiAndroidDevice(userAgent) {
   return ANDROID_PATTERN.test(userAgent) && HUAWEI_PATTERN.test(userAgent);
+}
+
+function isAndroidBrandDevice(userAgent, brandPattern) {
+  return ANDROID_PATTERN.test(userAgent) && brandPattern.test(userAgent);
 }
 
 export function isAndroidDevice(userAgent) {
@@ -121,6 +129,14 @@ export function resolveStore({
       settings.app_download_banner_huawei_android_url,
       "huawei_android"
     );
+  } else if (isAndroidBrandDevice(userAgent, XIAOMI_PATTERN)) {
+    matched = storeFor(settings.app_download_banner_xiaomi_url, "xiaomi");
+  } else if (isAndroidBrandDevice(userAgent, VIVO_PATTERN)) {
+    matched = storeFor(settings.app_download_banner_vivo_url, "vivo");
+  } else if (isAndroidBrandDevice(userAgent, OPPO_PATTERN)) {
+    matched = storeFor(settings.app_download_banner_oppo_url, "oppo");
+  } else if (isAndroidBrandDevice(userAgent, SAMSUNG_PATTERN)) {
+    matched = storeFor(settings.app_download_banner_samsung_url, "samsung");
   } else if (isAndroidDevice(userAgent)) {
     matched = storeFor(
       settings.app_download_banner_google_play_url,
