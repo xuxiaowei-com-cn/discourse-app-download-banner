@@ -12,6 +12,8 @@ en:
     app_download_banner_google_play_url: "Google Play URL used by other Android devices. Leave blank to fall back to the fallback URL."
     app_download_banner_fallback_url: "Fallback download URL for unrecognized platforms or empty store URLs. It is also used as the 'Other download options' link."
     app_download_banner_mobile_only: "Only show the banner on devices detected as mobile phones or tablets. When disabled, desktop devices also see the banner and use the fallback URL."
+    app_download_banner_macos_uses_ios: "Whether Mac OS X desktop devices also use the iOS App Store URL (enabled by default). When disabled, Macs are treated as an unrecognized platform and use the fallback URL."
+    app_download_banner_excluded_paths: "Page paths where the banner must not show, for example /admin and /admin/*. One pattern per entry; * matches any characters including /. Query strings and trailing slashes are ignored. Leave blank to exclude nothing."
     app_download_banner_auto_close_seconds: "Number of seconds before the banner closes automatically (0–86400; 0 disables auto-close, default 0). Auto-close also applies the 'do not show again for N days' cooldown."
     app_download_banner_dismiss_days: "Number of days to hide the banner after the user dismisses it (1–365, default 7). The dismissal notice includes this number of days."
     app_download_banner_extra_stores: "Extra app store rules, matched in list order before the built-in platform checks. Each entry has a name, a URL, and a case-insensitive user-agent regular expression; invalid regular expressions are skipped."

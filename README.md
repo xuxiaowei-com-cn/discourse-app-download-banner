@@ -7,17 +7,20 @@ Discourse 顶部应用下载横幅插件。按访问设备的平台展示对应�
 
 - 在论坛顶部（`above-site-header`）显示横幅，包含标题、说明、商店按钮、其他下载方式与关闭按钮。
 - 支持 iOS / iPadOS、HarmonyOS、华为安卓、其他 Android 与兜底下载地址。
+- 默认让 Mac OS X 桌面设备也使用 iOS 的 App Store 地址，可用 `app_download_banner_macos_uses_ios` 关闭。
 - 后台可以维护“额外商店”规则：按列表顺序匹配 UA 正则，先匹配到的优先于内置平台判断。
 - 关闭后按 `app_download_banner_dismiss_days` 的天数不再显示（默认 7 天，浏览器 `localStorage`），到期自动恢复；
   关闭按钮的提示与关闭后的 toast 都会明确写出这个天数。
 - 支持后台配置横幅自动关闭秒数；自动关闭同样进入“几天内不再提示”的冷却时间。
 - 横幅标题、说明、其他下载方式、关闭提示和关闭后 toast 的文案都可以在后台配置（支持 `%{days}` 占位符）。
-- `app_download_banner_mobile_only` 打开时只在手机 / 平板显示；默认关闭，桌面也会显示并落到兜底地址。
+- 支持按页面路径排除显示，例如 `/admin`、`/admin/*`；路径匹配忽略域名、查询串和末尾斜杠，`*` 匹配任意字符（包括 `/`）。
+- `app_download_banner_mobile_only` 打开时只在手机 / 平板显示；默认关闭，桌面也会显示并按其平台选择地址（Mac 走 iOS，其他未识别平台走兜底）。
 
 ## 平台匹配顺序
 
 1. `app_download_banner_extra_stores` 按列表顺序逐项匹配 `ua_pattern`（不区分大小写的 JavaScript 正则）。
 2. iOS / iPadOS：UA 含 `iPhone` / `iPad` / `iPod`，或 `MacIntel` 且 `maxTouchPoints > 1` → `app_download_banner_ios_url`。
+   Mac OS X 桌面设备（UA 含 `Macintosh`）在 `app_download_banner_macos_uses_ios` 开启时也走这个 iOS 地址。
 3. HarmonyOS / OpenHarmony / ArkWeb：UA 含 `HarmonyOS` / `OpenHarmony` / `ArkWeb` → `app_download_banner_harmonyos_url`。
 4. 华为安卓：UA 同时含 `Android` 与 `HUAWEI` / `HuaweiBrowser` / `HMSCore` → `app_download_banner_huawei_android_url`。
 5. 其他 Android → `app_download_banner_google_play_url`。
@@ -44,6 +47,8 @@ Google Play 或兜底地址。因此“其他下载方式”链接始终指向�
 | `app_download_banner_google_play_url` | Google Play 链接 | 其他 Android 设备的下载地址 |
 | `app_download_banner_fallback_url` | GitCode Releases | 兜底下载地址，同时是「其他下载方式」入口 |
 | `app_download_banner_mobile_only` | 关闭 | 开启后只在手机 / 平板显示 |
+| `app_download_banner_macos_uses_ios` | 开启 | Mac OS X 桌面设备使用 iOS 的 App Store 地址；关闭后回退到兜底地址 |
+| `app_download_banner_excluded_paths` | `/admin\|/admin/*` | 不显示横幅的页面路径；`*` 可匹配多级路径，留空为不排除 |
 | `app_download_banner_auto_close_seconds` | `0` | 横幅显示多少秒后自动关闭；`0` 为不自动关闭 |
 | `app_download_banner_dismiss_days` | `7` | 关闭后多少天内不再显示，范围 1–365 |
 | `app_download_banner_extra_stores` | 空 | 额外商店规则，见下一节 |
@@ -77,6 +82,18 @@ Google Play 或兜底地址。因此“其他下载方式”链接始终指向�
 ```
 
 列表顺序就是优先级，排在前面的先匹配；匹配到就不再走内置平台判断。正则写错时该项会被跳过，不会让横幅崩溃。
+
+## 排除显示的页面路径
+
+`app_download_banner_excluded_paths` 是一个简单列表，每项填一个路径模式：
+
+- `/admin`：只匹配后台首页本身（`/admin`、`/admin/` 都算，查询串忽略）。
+- `/admin/*`：匹配后台的所有子页面，如 `/admin/site_settings`、`/admin/users/1`。
+- `/t/*/print`、`/u/*`、`*` 等也可用；`*` 匹配任意字符，包括 `/`。
+- 留空表示不排除任何页面。
+
+匹配的是当前页面的 URL path，不含域名与查询串。默认值是 `/admin|/admin/*`（后台列表用 `|` 分隔）。
+如果论坛部署在子路径下，路径模式要包含该前缀。
 
 ## 和 Discourse 内置设置的关系
 

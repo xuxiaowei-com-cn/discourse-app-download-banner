@@ -14,6 +14,7 @@ const SETTINGS = {
     "https://play.google.com/store/apps/details?id=io.xuxiaowei.android",
   app_download_banner_fallback_url:
     "https://gitcode.com/xuxiaowei-io/discourse-app-release/releases",
+  app_download_banner_macos_uses_ios: true,
 };
 
 const IPHONE_UA =
@@ -26,8 +27,10 @@ const HUAWEI_ANDROID_UA =
   "Mozilla/5.0 (Linux; Android 12; HUAWEI P50) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36";
 const ANDROID_UA =
   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36";
-const DESKTOP_UA =
+const MACOS_UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+const WINDOWS_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 
 function pick(userAgent, overrides = {}) {
   return resolveStore({
@@ -49,7 +52,14 @@ module("Unit | Lib | app-download-banner-store", function () {
     assert.strictEqual(pick(HARMONYOS_UA).storeKey, "harmonyos");
     assert.strictEqual(pick(HUAWEI_ANDROID_UA).storeKey, "huawei_android");
     assert.strictEqual(pick(ANDROID_UA).storeKey, "google_play");
-    assert.strictEqual(pick(DESKTOP_UA).storeKey, "fallback");
+    assert.strictEqual(pick(MACOS_UA).storeKey, "ios");
+    assert.strictEqual(
+      pick(MACOS_UA, {
+        settings: { app_download_banner_macos_uses_ios: false },
+      }).storeKey,
+      "fallback"
+    );
+    assert.strictEqual(pick(WINDOWS_UA).storeKey, "fallback");
   });
 
   test("extra stores match before built-in platform checks", function (assert) {

@@ -12,6 +12,8 @@ zh_CN:
     app_download_banner_google_play_url: "其他 Android 设备使用的 Google Play 地址；留空时回退到兜底地址。"
     app_download_banner_fallback_url: "无法识别平台、或对应商店地址为空时使用的兜底下载地址，也作为「其他下载方式」入口。"
     app_download_banner_mobile_only: "仅对识别为手机 / 平板的设备显示。关闭时桌面设备也会显示横幅，并使用兜底地址。"
+    app_download_banner_macos_uses_ios: "是否让 Mac OS X 桌面设备也使用 iOS 的 App Store 地址（默认开启）。关闭后 Mac 会按未识别平台处理，使用兜底地址。"
+    app_download_banner_excluded_paths: "不显示横幅的页面路径列表，例如 /admin、/admin/*。一项一个模式；* 匹配任意字符（含 /），匹配时忽略查询串与末尾斜杠。留空表示不排除。"
     app_download_banner_auto_close_seconds: "横幅显示多少秒后自动关闭（0–86400，0 表示不自动关闭，默认 0）。自动关闭也会写入『几天内不再提示』的冷却时间。"
     app_download_banner_dismiss_days: "点击关闭后多少天内不再显示下载横幅（1–365 天，默认 7 天）。关闭时的提示会写出这个天数。"
     app_download_banner_extra_stores: "额外的应用商店规则，按列表顺序先于内置平台判断。每项填写名称、链接和不区分大小写的 UA 正则表达式；非法正则会被跳过。"

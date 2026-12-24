@@ -4,6 +4,11 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { i18n } from "discourse-i18n";
 import {
+  isPathExcluded,
+  normalizePath,
+  parseExcludedPaths,
+} from "../lib/app-download-banner-path.js";
+import {
   isMobileDevice,
   parseExtraStores,
   resolveStore,
@@ -20,21 +25,30 @@ function clean(value) {
 export default class AppDownloadBanner extends Component {
   @service siteSettings;
   @service toasts;
+  @service router;
 
   @tracked dismissed = this.readDismissed();
+  @tracked currentURL = "";
 
   constructor() {
     super(...arguments);
+    this.currentURL = this.router.currentURL;
+    this.router.on("routeDidChange", this, this.handleRouteDidChange);
     this.scheduleAutoClose();
   }
 
   willDestroy() {
+    this.router.off("routeDidChange", this, this.handleRouteDidChange);
     super.willDestroy();
     this.clearAutoCloseTimer();
   }
 
   get shouldShow() {
     if (!this.siteSettings.app_download_banner_enabled || this.dismissed) {
+      return false;
+    }
+
+    if (this.isExcludedPath) {
       return false;
     }
 
@@ -70,6 +84,20 @@ export default class AppDownloadBanner extends Component {
 
   get maxTouchPoints() {
     return window.navigator?.maxTouchPoints || 0;
+  }
+
+  get currentPath() {
+    return normalizePath(this.currentURL || window.location.pathname);
+  }
+
+  get excludedPaths() {
+    return parseExcludedPaths(
+      this.siteSettings.app_download_banner_excluded_paths
+    );
+  }
+
+  get isExcludedPath() {
+    return isPathExcluded(this.currentPath, this.excludedPaths);
   }
 
   get title() {
@@ -212,11 +240,18 @@ export default class AppDownloadBanner extends Component {
     }
   }
 
+  handleRouteDidChange() {
+    this.currentURL = this.router.currentURL;
+    this.clearAutoCloseTimer();
+    this.scheduleAutoClose();
+  }
+
   <template>
     {{#if this.shouldShow}}
       <aside
         aria-label={{this.ariaLabel}}
         class="app-download-banner"
+        data-current-path={{this.currentPath}}
         data-store={{this.store.storeKey}}
       >
         <div class="app-download-banner__text">

@@ -51,6 +51,20 @@ plugins:
     client: true
     type: bool
 
+  app_download_banner_macos_uses_ios:
+    default: true
+    client: true
+    type: bool
+
+  # 页面路径匹配不包含域名与查询串；* 匹配任意字符（含 /）。
+  # 默认在后台隐藏，需要同时写 /admin 与 /admin/*：前者匹配后台首页，后者匹配子页面。
+  app_download_banner_excluded_paths:
+    default: "/admin|/admin/*"
+    client: true
+    type: list
+    list_type: simple
+    allow_any: true
+
   app_download_banner_auto_close_seconds:
     default: 0
     client: true

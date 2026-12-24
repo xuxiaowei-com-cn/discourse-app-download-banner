@@ -1,4 +1,5 @@
 const IOS_PATTERN = /iPad|iPhone|iPod/i;
+const MACOS_PATTERN = /Macintosh/i;
 const HARMONYOS_PATTERN = /HarmonyOS|OpenHarmony|ArkWeb/i;
 const HUAWEI_PATTERN = /HUAWEI|HuaweiBrowser|HMSCore/i;
 const ANDROID_PATTERN = /Android/i;
@@ -34,6 +35,10 @@ export function isIOSDevice(userAgent, platform = "", maxTouchPoints = 0) {
 
 export function isHarmonyOSDevice(userAgent) {
   return HARMONYOS_PATTERN.test(userAgent);
+}
+
+export function isMacOSDevice(userAgent) {
+  return MACOS_PATTERN.test(userAgent);
 }
 
 export function isHuaweiAndroidDevice(userAgent) {
@@ -95,7 +100,11 @@ export function resolveStore({
 
   let matched = null;
 
-  if (isIOSDevice(userAgent, platform, maxTouchPoints)) {
+  if (
+    isIOSDevice(userAgent, platform, maxTouchPoints) ||
+    (settings.app_download_banner_macos_uses_ios !== false &&
+      isMacOSDevice(userAgent))
+  ) {
     matched = storeFor(settings.app_download_banner_ios_url, "ios");
   } else if (isHarmonyOSDevice(userAgent)) {
     matched = storeFor(settings.app_download_banner_harmonyos_url, "harmonyos");
