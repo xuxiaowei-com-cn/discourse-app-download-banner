@@ -10,6 +10,7 @@ import {
 } from "../lib/app-download-banner-path.js";
 import {
   isMobileDevice,
+  isUserAgentExcluded,
   parseExtraStores,
   resolveStore,
 } from "../lib/app-download-banner-store.js";
@@ -49,6 +50,10 @@ export default class AppDownloadBanner extends Component {
     }
 
     if (this.isExcludedPath) {
+      return false;
+    }
+
+    if (this.isExcludedUserAgent) {
       return false;
     }
 
@@ -98,6 +103,15 @@ export default class AppDownloadBanner extends Component {
 
   get isExcludedPath() {
     return isPathExcluded(this.currentPath, this.excludedPaths);
+  }
+
+  get isExcludedUserAgent() {
+    return isUserAgentExcluded(
+      this.userAgent,
+      parseExcludedPaths(
+        this.siteSettings.app_download_banner_excluded_user_agents
+      )
+    );
   }
 
   get title() {

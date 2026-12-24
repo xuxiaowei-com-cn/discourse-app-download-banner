@@ -1,5 +1,6 @@
 import { module, test } from "qunit";
 import {
+  isUserAgentExcluded,
   parseExtraStores,
   resolveStore,
 } from "discourse/plugins/discourse-app-download-banner/discourse/lib/app-download-banner-store";
@@ -107,5 +108,27 @@ module("Unit | Lib | app-download-banner-store", function () {
     assert.deepEqual(parseExtraStores(""), []);
     assert.deepEqual(parseExtraStores("not json"), []);
     assert.strictEqual(parseExtraStores('[{"name":"Store"}]').length, 1);
+  });
+
+  test("excludes matching in-app user-agent substrings", function (assert) {
+    assert.true(
+      isUserAgentExcluded(
+        "Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile/15E148 io.xuxiaowei.www/v0.0.28",
+        ["io.xuxiaowei"]
+      )
+    );
+    assert.true(
+      isUserAgentExcluded(
+        "Mozilla/5.0 (Linux; Android 14) io.XUXIAOWEI.android/v0.0.28",
+        ["io.xuxiaowei"]
+      )
+    );
+    assert.false(
+      isUserAgentExcluded(
+        "Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1",
+        ["io.xuxiaowei"]
+      )
+    );
+    assert.false(isUserAgentExcluded("Mozilla/5.0", []));
   });
 });

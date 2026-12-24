@@ -57,9 +57,18 @@ plugins:
     type: bool
 
   # 页面路径匹配不包含域名与查询串；* 匹配任意字符（含 /）。
-  # 默认在后台隐藏，需要同时写 /admin 与 /admin/*：前者匹配后台首页，后者匹配子页面。
+  # 默认在后台与 App 授权页隐藏：/user-api-key 对应授权页本身，/user-api-key/* 对应其子路径。
   app_download_banner_excluded_paths:
-    default: "/admin|/admin/*"
+    default: "/admin|/admin/*|/user-api-key|/user-api-key/*"
+    client: true
+    type: list
+    list_type: simple
+    allow_any: true
+
+  # App 内 WebView 的 UA 末尾会追加 defaultUserAgent()（io.xuxiaowei.www/… 或 io.xuxiaowei.android/…）。
+  # 这里按不区分大小写的子串匹配 UA，默认排除所有论坛坞 App 内的 WebView。
+  app_download_banner_excluded_user_agents:
+    default: "io.xuxiaowei"
     client: true
     type: list
     list_type: simple

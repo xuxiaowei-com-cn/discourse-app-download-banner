@@ -56,6 +56,14 @@ export function isMobileDevice(userAgent, platform = "", maxTouchPoints = 0) {
   );
 }
 
+export function isUserAgentExcluded(userAgent, patterns) {
+  const haystack = userAgent.toLowerCase();
+
+  return patterns.some((pattern) =>
+    haystack.includes(pattern.toLowerCase())
+  );
+}
+
 export function findExtraStore(userAgent, stores) {
   for (const store of stores) {
     const name = clean(store?.name);
