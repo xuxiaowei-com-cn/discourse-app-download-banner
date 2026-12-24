@@ -1,0 +1,109 @@
+# discourse-app-download-banner
+
+Discourse 顶部应用下载横幅插件。按访问设备的平台展示对应的应用商店地址，识别不了的回退到发布页。
+**对所有访客显示，不判断登录状态与用户等级。**
+
+## 功能
+
+- 在论坛顶部（`above-site-header`）显示横幅，包含标题、说明、商店按钮、其他下载方式与关闭按钮。
+- 支持 iOS / iPadOS、HarmonyOS、华为安卓、其他 Android 与兜底下载地址。
+- 后台可以维护“额外商店”规则：按列表顺序匹配 UA 正则，先匹配到的优先于内置平台判断。
+- 关闭后按 `app_download_banner_dismiss_days` 的天数不再显示（默认 7 天，浏览器 `localStorage`），到期自动恢复；
+  关闭按钮的提示与关闭后的 toast 都会明确写出这个天数。
+- 支持后台配置横幅自动关闭秒数；自动关闭同样进入“几天内不再提示”的冷却时间。
+- 横幅标题、说明、其他下载方式、关闭提示和关闭后 toast 的文案都可以在后台配置（支持 `%{days}` 占位符）。
+- `app_download_banner_mobile_only` 打开时只在手机 / 平板显示；默认关闭，桌面也会显示并落到兜底地址。
+
+## 平台匹配顺序
+
+1. `app_download_banner_extra_stores` 按列表顺序逐项匹配 `ua_pattern`（不区分大小写的 JavaScript 正则）。
+2. iOS / iPadOS：UA 含 `iPhone` / `iPad` / `iPod`，或 `MacIntel` 且 `maxTouchPoints > 1` → `app_download_banner_ios_url`。
+3. HarmonyOS / OpenHarmony / ArkWeb：UA 含 `HarmonyOS` / `OpenHarmony` / `ArkWeb` → `app_download_banner_harmonyos_url`。
+4. 华为安卓：UA 同时含 `Android` 与 `HUAWEI` / `HuaweiBrowser` / `HMSCore` → `app_download_banner_huawei_android_url`。
+5. 其他 Android → `app_download_banner_google_play_url`。
+6. 以上都未匹配，或命中的地址留空 → `app_download_banner_fallback_url`。
+
+浏览器 UA 只能近似识别：有些 HarmonyOS 设备的 UA 仍带 Android 标记，部分华为安卓机型也可能落到
+Google Play 或兜底地址。因此“其他下载方式”链接始终指向兜底地址，方便用户自行选择。
+
+## 后台设置
+
+`管理 → 插件 → discourse-app-download-banner → 设置`。
+
+| 设置 | 默认 | 说明 |
+|--|--|--|
+| `app_download_banner_enabled` | 开启 | 插件总开关；开启后所有访客都可见 |
+| `app_download_banner_title` | 留空 | 横幅标题，留空使用按界面语言生成的默认文案 |
+| `app_download_banner_description` | 留空 | 横幅说明，留空使用按界面语言生成的默认文案 |
+| `app_download_banner_other_downloads_label` | 留空 | “其他下载方式”链接文案 |
+| `app_download_banner_close_label` | 留空 | 关闭按钮的提示文案，支持 `%{days}` 占位符 |
+| `app_download_banner_dismissed_message` | 留空 | 关闭后的 toast 文案，支持 `%{days}` 占位符 |
+| `app_download_banner_ios_url` | App Store 链接 | iOS / iPadOS 的下载地址 |
+| `app_download_banner_harmonyos_url` | 鸿蒙应用市场链接 | HarmonyOS / OpenHarmony / ArkWeb 的下载地址 |
+| `app_download_banner_huawei_android_url` | 华为安卓应用市场链接 | 华为安卓设备的下载地址 |
+| `app_download_banner_google_play_url` | Google Play 链接 | 其他 Android 设备的下载地址 |
+| `app_download_banner_fallback_url` | GitCode Releases | 兜底下载地址，同时是「其他下载方式」入口 |
+| `app_download_banner_mobile_only` | 关闭 | 开启后只在手机 / 平板显示 |
+| `app_download_banner_auto_close_seconds` | `0` | 横幅显示多少秒后自动关闭；`0` 为不自动关闭 |
+| `app_download_banner_dismiss_days` | `7` | 关闭后多少天内不再显示，范围 1–365 |
+| `app_download_banner_extra_stores` | 空 | 额外商店规则，见下一节 |
+
+默认的四个商店地址是论坛坞当前上架地址：
+
+- iOS：<https://apps.apple.com/cn/app/id6824755407>
+- 华为鸿蒙：<https://appgallery.huawei.com/app/detail?id=io.xuxiaowei.www>
+- 华为安卓：<https://appgallery.huawei.com/app/C119327635>
+- Google Play：<https://play.google.com/store/apps/details?id=io.xuxiaowei.android>
+- 兜底：<https://gitcode.com/xuxiaowei-io/discourse-app-release/releases>
+
+## 后续增加其他手机应用商店
+
+在 `app_download_banner_extra_stores` 中新增一项，填写三个字段：
+
+| 字段 | 说明 |
+|--|--|
+| `name` | 按钮显示的名称，如 `小米应用商店` |
+| `url` | 该商店的下载地址 |
+| `ua_pattern` | 不区分大小写的 UA 正则，如 `Xiaomi\|MIUI\|HyperOS` |
+
+示例条目：
+
+```json
+{
+  "name": "小米应用商店",
+  "url": "https://example.com/app",
+  "ua_pattern": "Xiaomi|MIUI|HyperOS"
+}
+```
+
+列表顺序就是优先级，排在前面的先匹配；匹配到就不再走内置平台判断。正则写错时该项会被跳过，不会让横幅崩溃。
+
+## 和 Discourse 内置设置的关系
+
+- **要关闭 `Native app install banner iOS` 与 `Native app install banner Android`**。前者使用的是隐藏的
+  `ios_app_id`（默认 `1173672076`，即 Discourse Hub），且只对登录且信任等级 ≥1 的用户显示；
+  后者只把 manifest 的 `related_applications` 指向 Google Play 的 `com.discourse`。
+- **`App association Android` / `App association iOS` 不是安装横幅，也不要因为这个插件关闭**。
+  它们只是原样发布 `assetlinks.json` / `apple-app-site-association`，用于 App Links / Universal Links。
+  这两个设置和本插件互不替代：关联文件负责“安装后由 App 接管链接”，本插件负责“引导下载”。
+
+## 本地测试
+
+在 docker compose 的 `web.volumes` 中加入插件目录并重建容器：
+
+```yaml
+      - ../../../cnb.cool/xuxiaowei.com.cn/discourse-app-download-banner:/var/www/discourse/plugins/discourse-app-download-banner
+```
+
+容器启动时的 `assets:precompile:build_plugins` 会编译插件的 JS / SCSS。重启后可执行：
+
+```bash
+docker exec discourse-web bash -lc \
+  'cd /var/www/discourse && RAILS_ENV=production bundle exec rails runner "
+    puts SiteSetting.app_download_banner_enabled
+    puts SiteSetting.app_download_banner_ios_url
+  "'
+```
+
+移动端可在 Chrome DevTools 的设备模拟里切换 iPhone / Android UA，或直接修改请求的 User-Agent 验证；
+设置 `app_download_banner_extra_stores` 后可核对对应 UA 是否优先命中额外商店。

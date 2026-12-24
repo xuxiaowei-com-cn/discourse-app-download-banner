@@ -1,0 +1,78 @@
+.app-download-banner {
+  align-items: center;
+  background: var(--tertiary-low);
+  border-bottom: 1px solid var(--primary-low);
+  color: var(--primary);
+  display: flex;
+  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  position: relative;
+  z-index: 100;
+
+  &__text {
+    display: flex;
+    flex: 1 1 14rem;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--font-0);
+    font-weight: 700;
+  }
+
+  &__description {
+    color: var(--primary-high);
+    font-size: var(--font-down-1);
+  }
+
+  &__actions {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  &__cta {
+    white-space: nowrap;
+  }
+
+  &__more {
+    font-size: var(--font-down-1);
+    white-space: nowrap;
+  }
+
+  &__close {
+    background: transparent;
+    border: 0;
+    color: var(--primary-medium);
+    cursor: pointer;
+    font-size: var(--font-up-2);
+    line-height: 1;
+    padding: 0.15rem 0.25rem;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  @media (max-width: 640px) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+    padding: 0.5rem 0.65rem;
+
+    &__text {
+      flex-basis: 100%;
+    }
+
+    &__actions {
+      margin-left: 0;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+en:
+  js:
+    app_download_banner:
+      default_title: "Download Forum Dock App"
+      default_description: "Open the forum in the app for a better browsing and replying experience."
+      close: "Dismiss app download banner (don't show again for %{days} days)"
+      dismissed: "App download banner dismissed. It won't be shown again for %{days} days."
+      other_downloads: "Other download options"
+      aria_label: "App download banner"
+      stores:
+        ios: "App Store"
+        harmonyos: "Huawei AppGallery"
+        huawei_android: "Huawei AppGallery"
+        google_play: "Google Play"
+        fallback: "Download app"

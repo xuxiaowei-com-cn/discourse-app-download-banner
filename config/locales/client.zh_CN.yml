@@ -1,0 +1,15 @@
+zh_CN:
+  js:
+    app_download_banner:
+      default_title: "下载论坛坞 App"
+      default_description: "在 App 中打开论坛，浏览和回复更方便。"
+      close: "关闭下载提示（%{days} 天内不再显示）"
+      dismissed: "已关闭下载提示，%{days} 天内不再显示。"
+      other_downloads: "其他下载方式"
+      aria_label: "应用下载引导"
+      stores:
+        ios: "App Store"
+        harmonyos: "华为应用市场"
+        huawei_android: "华为应用市场"
+        google_play: "Google Play"
+        fallback: "下载 App"

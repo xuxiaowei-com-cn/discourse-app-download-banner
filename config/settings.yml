@@ -1,0 +1,92 @@
+# frozen_string_literal: true
+
+plugins:
+  app_download_banner_enabled:
+    default: true
+    client: true
+    type: bool
+
+  app_download_banner_title:
+    default: ""
+    client: true
+
+  app_download_banner_description:
+    default: ""
+    client: true
+
+  app_download_banner_other_downloads_label:
+    default: ""
+    client: true
+
+  app_download_banner_close_label:
+    default: ""
+    client: true
+
+  app_download_banner_dismissed_message:
+    default: ""
+    client: true
+
+  app_download_banner_ios_url:
+    default: "https://apps.apple.com/cn/app/id6824755407"
+    client: true
+
+  app_download_banner_harmonyos_url:
+    default: "https://appgallery.huawei.com/app/detail?id=io.xuxiaowei.www"
+    client: true
+
+  app_download_banner_huawei_android_url:
+    default: "https://appgallery.huawei.com/app/C119327635"
+    client: true
+
+  app_download_banner_google_play_url:
+    default: "https://play.google.com/store/apps/details?id=io.xuxiaowei.android"
+    client: true
+
+  app_download_banner_fallback_url:
+    default: "https://gitcode.com/xuxiaowei-io/discourse-app-release/releases"
+    client: true
+
+  app_download_banner_mobile_only:
+    default: false
+    client: true
+    type: bool
+
+  app_download_banner_auto_close_seconds:
+    default: 0
+    client: true
+    type: integer
+    min: 0
+    max: 86400
+
+  app_download_banner_dismiss_days:
+    default: 7
+    client: true
+    type: integer
+    min: 1
+    max: 365
+
+  # 后续新增手机厂商商店时，在后台追加一个对象即可，不需要改代码。
+  # 按数组顺序优先匹配，ua_pattern 为不区分大小写的 JavaScript 正则。
+  app_download_banner_extra_stores:
+    type: objects
+    default: []
+    client: true
+    schema:
+      name: store
+      identifier: extra_store
+      properties:
+        name:
+          type: string
+          required: true
+          validations:
+            max_length: 80
+        url:
+          type: string
+          required: true
+          validations:
+            max_length: 2000
+        ua_pattern:
+          type: string
+          required: true
+          validations:
+            max_length: 500
