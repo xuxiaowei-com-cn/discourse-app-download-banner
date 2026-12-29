@@ -6,6 +6,8 @@ Discourse 顶部应用下载横幅插件。按访问设备的平台展示对应�
 ## 功能
 
 - 在论坛顶部（`above-site-header`）显示横幅，包含标题、说明、商店按钮、其他下载方式与关闭按钮。
+- 商店按钮带对应应用商店的官方图标：iOS App Store、华为应用市场（鸿蒙 / 华为安卓）、Google Play、
+  小米应用商店、vivo 应用商店、OPPO 软件商店、三星 Galaxy Store；兜底下载与额外商店按钮保持纯文字。
 - 支持 iOS / iPadOS、HarmonyOS、华为安卓、小米安卓、VIVO 安卓、OPPO 安卓、三星安卓、其他 Android 与兜底下载地址。
 - 默认让 Mac OS X 桌面设备也使用 iOS 的 App Store 地址，可用 `app_download_banner_macos_uses_ios` 关闭。
 - 后台可以维护“额外商店”规则：按列表顺序匹配 UA 正则，先匹配到的优先于内置平台判断。
@@ -132,6 +134,30 @@ App 端的 WebView 会在默认 UA 末尾追加 `defaultUserAgent()`（如 `io.x
 - **`App association Android` / `App association iOS` 不是安装横幅，也不要因为这个插件关闭**。
   它们只是原样发布 `assetlinks.json` / `apple-app-site-association`，用于 App Links / Universal Links。
   这两个设置和本插件互不替代：关联文件负责“安装后由 App 接管链接”，本插件负责“引导下载”。
+
+## 图标来源
+
+商店按钮图标均使用官方品牌资源，未使用第三方图标库重绘；资源位于
+`public/images/store-icons/`，通过 `/plugins/discourse-app-download-banner/images/store-icons/` 提供。
+除按下方说明裁掉透明留白、缩放尺寸并栅格化外，没有改动图形。
+
+| 商店按钮 | 文件 | 来源 |
+| --- | --- | --- |
+| iOS App Store | [app-store.png](public/images/store-icons/app-store.png) | Apple 官方 App Store 图标，取自 macOS 自带的 `/System/Applications/App Store.app/Contents/Resources/AppIcon.icns`，用 `sips` 导出 256×256 PNG（与参考项目 `app-dl-stats` 的 `60039dfb` 提交同源）。品牌规范见 [App Store Marketing Resources and Identity Guidelines](https://developer.apple.com/app-store/marketing/guidelines/) |
+| 华为应用市场（鸿蒙、华为安卓共用） | [huawei-appgallery.png](public/images/store-icons/huawei-appgallery.png) | 华为开发者设计资源中的「华为应用市场图标」PNG @3x 版本（300×300）：<https://developer.huawei.com/consumer/cn/design/resource/>（与参考项目同源） |
+| Google Play | [google-play.png](public/images/store-icons/google-play.png) | Google 官方 Google Play 彩色三角标识（Product Logos `play_prism` 2x 版本，128×128 PNG）：<https://fonts.gstatic.com/s/i/productlogos/play_prism/v8/web-64dp/logo_play_prism_color_2x_web_64dp.png>（与参考项目同源）。品牌规范见 [Google Play Brand guidelines](https://developer.android.google.cn/distribute/marketing-tools/brand-guidelines) |
+| 小米应用商店 | [xiaomi-appstore.png](public/images/store-icons/xiaomi-appstore.png) | 小米官网 GetApps 应用图标 SVG（标题 `Imagery/App Icons/GetApps`，对应包名 `com.xiaomi.market`）：<https://global.app.mi.com/_getapps/img/logo.9ea79ca.svg>，栅格化为 256×256 PNG |
+| vivo 应用商店 | [vivo-appstore.png](public/images/store-icons/vivo-appstore.png) | vivo 官方应用商店「应用商店」详情页（appId=51699）：<https://h5coml.vivo.com.cn/h5coml/appdetail_h5/browser_v2/index.html?appId=51699>，图标取自页面使用的 vivo 官方 CDN 资源 <https://imgwsdl.vivo.com.cn/appstore/developer/icon/20230420/202304201118001bcvy.webp>，转为 256×256 PNG |
+| OPPO 软件商店 | [oppo-appstore.png](public/images/store-icons/oppo-appstore.png) | OPPO 官方应用介绍页 <https://adsfs.heytapimage.com/marketing/template/introduction/index.html?pkg=com.heytap.market> 的官方接口返回的应用图标 <https://store01.heytapimage.com/img/202502/17/4624c13f7d522c6b73c0d8fd24c88d17.png>，缩放为 256×256 PNG |
+| 三星 Galaxy Store | [galaxy-store.png](public/images/store-icons/galaxy-store.png) | 三星开发者 Galaxy Store 页面官方资源 <https://d3unf4s5rp9dfh.cloudfront.net/GLXYSTORE/potential-galaxy_store.png>，裁掉透明留白并缩放为 256×256 PNG |
+
+其他说明：
+
+- 按钮内图标显示为 20×20px；Google Play 图标另加白色圆角衬底，避免彩色三角在蓝色主按钮上不清晰
+  （与参考项目对 Google Play 的处理一致）。
+- 兜底下载（GitCode Releases）与后台 `app_download_banner_extra_stores` 自定义的额外商店没有官方商店图标，
+  按钮保持纯文字；参考项目同样对 GitHub Releases、GitCode 渠道保留字母占位。
+- 上述品牌图标归各自权利人所有，使用时请遵循对应品牌的规范，不要修改图形或暗示官方背书。
 
 ## 本地测试
 

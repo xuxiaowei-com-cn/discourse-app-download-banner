@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
+import getURL from "discourse/lib/get-url";
 import { i18n } from "discourse-i18n";
 import {
   isPathExcluded,
@@ -13,9 +14,12 @@ import {
   isUserAgentExcluded,
   parseExtraStores,
   resolveStore,
+  storeIconFile,
 } from "../lib/app-download-banner-store.js";
 
 const DISMISSED_AT_KEY = "app-download-banner-dismissed-at";
+const STORE_ICON_BASE =
+  "/plugins/discourse-app-download-banner/images/store-icons";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_DISMISS_DAYS = 7;
 
@@ -138,6 +142,12 @@ export default class AppDownloadBanner extends Component {
     }
 
     return i18n(`app_download_banner.stores.${this.store.storeKey}`);
+  }
+
+  get storeIconSrc() {
+    const file = storeIconFile(this.store?.storeKey);
+
+    return file ? getURL(`${STORE_ICON_BASE}/${file}`) : null;
   }
 
   get otherDownloadsUrl() {
@@ -278,7 +288,19 @@ export default class AppDownloadBanner extends Component {
             href={{this.store.url}}
             rel="noopener noreferrer"
             target="_blank"
-          >{{this.storeLabel}}</a>
+          >
+            {{#if this.storeIconSrc}}
+              <img
+                alt=""
+                aria-hidden="true"
+                class="app-download-banner__cta-icon"
+                height="20"
+                src={{this.storeIconSrc}}
+                width="20"
+              />
+            {{/if}}
+            <span>{{this.storeLabel}}</span>
+          </a>
           {{#if this.otherDownloadsUrl}}
             <a
               class="app-download-banner__more"

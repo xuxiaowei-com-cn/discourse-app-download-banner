@@ -9,8 +9,25 @@ const SAMSUNG_PATTERN = /Samsung|SM-|SamsungBrowser/i;
 const ANDROID_PATTERN = /Android/i;
 const MOBILE_PATTERN = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony|ArkWeb/i;
 
+const STORE_ICON_FILES = {
+  ios: "app-store.png",
+  harmonyos: "huawei-appgallery.png",
+  huawei_android: "huawei-appgallery.png",
+  xiaomi: "xiaomi-appstore.png",
+  vivo: "vivo-appstore.png",
+  oppo: "oppo-appstore.png",
+  samsung: "galaxy-store.png",
+  google_play: "google-play.png",
+};
+
 function clean(value) {
   return typeof value === "string" ? value.trim() : "";
+}
+
+export function storeIconFile(storeKey) {
+  return Object.prototype.hasOwnProperty.call(STORE_ICON_FILES, storeKey)
+    ? STORE_ICON_FILES[storeKey]
+    : null;
 }
 
 export function parseExtraStores(raw) {

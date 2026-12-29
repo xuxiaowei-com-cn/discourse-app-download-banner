@@ -3,6 +3,7 @@ import {
   isUserAgentExcluded,
   parseExtraStores,
   resolveStore,
+  storeIconFile,
 } from "discourse/plugins/discourse-app-download-banner/discourse/lib/app-download-banner-store";
 
 const SETTINGS = {
@@ -132,6 +133,20 @@ module("Unit | Lib | app-download-banner-store", function () {
     assert.deepEqual(parseExtraStores(""), []);
     assert.deepEqual(parseExtraStores("not json"), []);
     assert.strictEqual(parseExtraStores('[{"name":"Store"}]').length, 1);
+  });
+
+  test("provides official icons for built-in stores only", function (assert) {
+    assert.strictEqual(storeIconFile("ios"), "app-store.png");
+    assert.strictEqual(storeIconFile("harmonyos"), "huawei-appgallery.png");
+    assert.strictEqual(storeIconFile("huawei_android"), "huawei-appgallery.png");
+    assert.strictEqual(storeIconFile("xiaomi"), "xiaomi-appstore.png");
+    assert.strictEqual(storeIconFile("vivo"), "vivo-appstore.png");
+    assert.strictEqual(storeIconFile("oppo"), "oppo-appstore.png");
+    assert.strictEqual(storeIconFile("samsung"), "galaxy-store.png");
+    assert.strictEqual(storeIconFile("google_play"), "google-play.png");
+    assert.strictEqual(storeIconFile("fallback"), null);
+    assert.strictEqual(storeIconFile("extra"), null);
+    assert.strictEqual(storeIconFile("constructor"), null);
   });
 
   test("excludes matching in-app user-agent substrings", function (assert) {

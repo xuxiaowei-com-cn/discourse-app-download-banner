@@ -39,7 +39,29 @@
   }
 
   &__cta {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.4em;
     white-space: nowrap;
+  }
+
+  &__cta-icon {
+    display: block;
+    flex: 0 0 auto;
+    height: 20px;
+    object-fit: contain;
+    width: 20px;
+  }
+
+  &[data-store="google_play"] {
+    .app-download-banner__cta-icon {
+      background: #fff;
+      border-radius: 5px;
+      box-sizing: content-box;
+      height: 14px;
+      padding: 3px;
+      width: 14px;
+    }
   }
 
   &__more {
